@@ -1,0 +1,32 @@
+# pip-only setup. Direct dependencies pinned to the versions in poetry.lock.
+# Regenerate after changing pyproject.toml. For a full pin set including
+# transitive dependencies (needs poetry-plugin-export):
+#   poetry export --without-hashes -o requirements.txt
+
+# Core ML
+torch==2.14.0  # vllm 0.34.0 requires exactly this version
+
+# HuggingFace ecosystem
+transformers==5.19.0
+datasets==5.1.0
+peft==0.21.2
+accelerate==1.15.0
+
+# Scientific Python
+numpy==2.5.3
+pandas==3.0.6
+scikit-learn==1.9.1
+matplotlib==3.11.2
+
+# Serving engine (speculative_decoding_eagle.ipynb, section 2). Linux + NVIDIA GPU
+# only. Compiles Triton kernels at start-up, which needs the Python headers:
+#   sudo apt update && sudo apt install -y python3.12-dev build-essential
+vllm==0.34.0; sys_platform == "linux"
+
+# Notebook
+ipykernel==7.4.0
+notebook==7.6.3
+ipywidgets==8.1.9
+
+# Tests (dev)
+pytest==9.2.0
