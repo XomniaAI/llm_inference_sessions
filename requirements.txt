@@ -7,7 +7,7 @@
 torch==2.14.0  # vllm 0.34.0 requires exactly this version
 
 # HuggingFace ecosystem
-transformers==5.19.0
+transformers==5.25.0
 datasets==5.1.0
 peft==0.21.2
 accelerate==1.15.0
